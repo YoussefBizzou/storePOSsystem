@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reda Delice - POS & Affiliate Hub</title>
+    <!-- Modern Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Courier+Prime&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand-container">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Délice Reda</h1>
+                    <span>Moullazmat Al-Halawiya</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="pos">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="9" rx="1"/>
+                        <rect x="14" y="3" width="7" height="5" rx="1"/>
+                        <rect x="14" y="12" width="7" height="9" rx="1"/>
+                        <rect x="3" y="16" width="7" height="5" rx="1"/>
+                    </svg>
+                    <span>Caisse (POS)</span>
+                </button>
+                <button class="nav-item" data-tab="dashboard">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    <span>Tableau de Bord</span>
+                </button>
+                <button class="nav-item" data-tab="inventory">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                    <span>Inventaire</span>
+                </button>
+                <button class="nav-item" data-tab="reports">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                    <span>Rapports & Ventes</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-session-card">
+                    <div class="user-avatar">
+                        <span id="session-avatar-letter">G</span>
+                    </div>
+                    <div class="user-info">
+                        <label for="cashier-select">Caissier Actif</label>
+                        <select id="cashier-select" class="session-dropdown">
+                            <option value="Gérant">Gérant (Admin)</option>
+                            <option value="Ahmed">Ahmed</option>
+                            <option value="Walid">Walid</option>
+                            <option value="Hassan">Hassan</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="theme-toggle" class="theme-btn">
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <span id="theme-text">Mode Clair</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Virtual Barcode Simulator Drawer -->
+            <section class="scanner-simulation-bar">
+                <div class="sim-header">
+                    <div class="sim-title">
+                        <span class="pulse-indicator"></span>
+                        <strong>Simulateur de Barcode (USB Scanner Hook Actif)</strong>
+                    </div>
+                    <p class="sim-desc">Cliquez sur un produit pour simuler un scan de code-barres physique ou tapez un code.</p>
+                </div>
+                <div class="scanner-quick-simulate">
+                    <div class="barcode-scroll-container" id="simulated-barcodes-list">
+                        <!-- Filled dynamically in app.js -->
+                    </div>
+                    <div class="manual-scan-input">
+                        <input type="text" id="manual-barcode-input" placeholder="Entrer Code Barres..." autocomplete="off">
+                        <button id="manual-scan-btn" class="btn-primary">Scanner</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: POS (CAISSE) -->
+            <div id="tab-pos" class="tab-pane active">
+                <div class="pos-grid">
+                    
+                    <!-- Left: Product Catalog -->
+                    <div class="catalog-panel">
+                        <div class="panel-header">
+                            <div class="search-bar-container">
+                                <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                </svg>
+                                <input type="text" id="search-product" placeholder="🖥️ Cliquez pour Choisir OU 🎫 Scannez Code-barres...">
+                            </div>
+                            <div class="filter-tabs">
+                                <button class="filter-btn active" data-category="all">Tout</button>
+                                <button class="filter-btn" data-category="bakery">Boulangerie</button>
+                                <button class="filter-btn" data-category="ingredients">Ingrédients</button>
+                                <button class="filter-btn" data-category="utensils">Ustensiles</button>
+                                <button class="filter-btn" data-category="packaging">Emballage</button>
+                                <button class="filter-btn" data-category="decoration">Décoration</button>
+                            </div>
+                        </div>
+                        <div class="products-grid" id="products-catalog-grid">
+                            <!-- Injected dynamically in app.js -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Checkout Cart & Coworker Tracking -->
+                    <div class="checkout-panel">
+                        <div class="panel-card cart-card">
+                            <div class="cart-header">
+                                <h2>Panier Actuel</h2>
+                                <div class="cart-header-actions" style="display: flex; gap: 12px; align-items: center;">
+                                    <button id="add-custom-item-btn" class="btn-text-primary" style="background: none; border: none; color: var(--accent-color); font-weight: 600; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; gap: 4px;">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                        <span>Article Libre</span>
+                                    </button>
+                                    <button id="clear-cart-btn" class="btn-text-danger">Vider</button>
+                                </div>
+                            </div>
+
+                            <!-- Coworker Attribution Selector (CRITICAL AFFILIATE FLOW) -->
+                            <div class="affiliate-selector-box">
+                                <div class="field-info">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    <label for="employee-attribution">Collaborateur Aidant (Affiliation)</label>
+                                </div>
+                                <select id="employee-attribution" class="select-premium">
+                                    <option value="">-- Aucun (Vente directe comptoir) --</option>
+                                    <option value="Ahmed">Ahmed (Affilié)</option>
+                                    <option value="Walid">Walid (Affilié)</option>
+                                    <option value="Hassan">Hassan (Affilié)</option>
+                                </select>
+                                <p class="helper-text">Sélectionnez le collaborateur ayant aidé ou servi le client pour lui attribuer la vente.</p>
+                            </div>
+
+                            <div class="cart-items-container" id="cart-items-list">
+                                <!-- Injected dynamically in app.js -->
+                                <div class="empty-cart-state">
+                                    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="9" cy="21" r="1"/>
+                                        <circle cx="20" cy="21" r="1"/>
+                                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                                    </svg>
+                                    <p>Le panier est vide. Scannez ou sélectionnez des articles pour commencer.</p>
+                                </div>
+                            </div>
+
+                            <div class="cart-pricing-summary">
+                                <div class="price-row">
+                                    <span>Sous-total</span>
+                                    <span id="cart-subtotal">0,00 DH</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Remise</span>
+                                    <div class="discount-input-group">
+                                        <input type="number" id="cart-discount" min="0" max="100" placeholder="0" value="0">%
+                                    </div>
+                                </div>
+                                <div class="price-row">
+                                    <span>TVA (20%)</span>
+                                    <span id="cart-tax">0,00 DH</span>
+                                </div>
+                                <hr class="divider">
+                                <div class="price-row total-row">
+                                    <span>Total Général</span>
+                                    <span id="cart-total" class="text-highlight">0,00 DH</span>
+                                </div>
+                            </div>
+
+                            <div class="cart-actions-panel">
+                                <div class="payment-methods-grid">
+                                    <button class="payment-method-btn active" data-method="Espèces">Espèces</button>
+                                    <button class="payment-method-btn" data-method="Carte">Carte Bancaire</button>
+                                    <button class="payment-method-btn" data-method="Virement">Virement Mobile</button>
+                                </div>
+                                
+                                <div class="cash-register-inputs" id="cash-payment-inputs">
+                                    <div class="cash-input-row">
+                                        <div class="input-wrap">
+                                            <label>Montant reçu (DH)</label>
+                                            <input type="number" id="cash-received" min="0" placeholder="0">
+                                        </div>
+                                        <div class="change-wrap">
+                                            <label>Rendu Monnaie</label>
+                                            <span id="cash-change" class="change-amount">0,00 DH</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button id="complete-sale-btn" class="btn-checkout-primary" disabled>Valider & Imprimer le Ticket</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- SECTION 2: TABLEAU DE BORD (DASHBOARD) -->
+            <div id="tab-dashboard" class="tab-pane">
+                <div class="dashboard-grid">
+                    
+                    <!-- Stats Cards Summary -->
+                    <div class="stats-cards-row">
+                        <div class="stats-card">
+                            <div class="card-icon bg-red">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="card-data">
+                                <h3>Revenu Total (Mois)</h3>
+                                <span class="stat-number" id="stat-revenue">0,00 DH</span>
+                                <span class="stat-trend trend-up">↑ 12% vs mois dernier</span>
+                            </div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="card-icon bg-amber">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="9" cy="21" r="1"/>
+                                    <circle cx="20" cy="21" r="1"/>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                                </svg>
+                            </div>
+                            <div class="card-data">
+                                <h3>Total Ventes</h3>
+                                <span class="stat-number" id="stat-sales-count">0</span>
+                                <span class="stat-trend">Transactions enregistrées</span>
+                            </div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="card-icon bg-yellow">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                </svg>
+                            </div>
+                            <div class="card-data">
+                                <h3>Alertes Stock Bas</h3>
+                                <span class="stat-number" id="stat-low-stock">0</span>
+                                <span class="stat-trend trend-danger" id="stat-low-stock-desc">Articles sous le seuil critique</span>
+                            </div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="card-icon bg-green">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                            </div>
+                            <div class="card-data">
+                                <h3>Meilleur Affilié</h3>
+                                <span class="stat-number" id="stat-top-employee">Aucun</span>
+                                <span class="stat-trend trend-success" id="stat-top-employee-sales">0 DH attribué</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Affiliate Rankings & Commissions Calculator -->
+                    <div class="dashboard-row">
+                        <!-- Employee Leaderboard Panel -->
+                        <div class="panel-card rank-card">
+                            <div class="panel-card-header">
+                                <h2>Classement Mensuel des Collaborateurs</h2>
+                                <span class="badge-gold">Affiliation</span>
+                            </div>
+                            <div class="leaderboard-container" id="leaderboard-list">
+                                <!-- Generated Dynamically in app.js -->
+                            </div>
+                        </div>
+
+                        <!-- Interactive Commissions & Bonus Calculator -->
+                        <div class="panel-card commission-card">
+                            <div class="panel-card-header">
+                                <h2>Calculateur de Commission & Prime</h2>
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="4" y="4" width="16" height="16" rx="2"/>
+                                    <line x1="9" y1="9" x2="15" y2="15"/>
+                                    <line x1="15" y1="9" x2="9" y2="15"/>
+                                </svg>
+                            </div>
+                            <div class="calculator-body">
+                                <div class="calc-control-group">
+                                    <div class="slider-label">
+                                        <span>Cagnotte de Prime Fixe Mensuelle</span>
+                                        <strong id="val-bonus-pool">15 000 DH</strong>
+                                    </div>
+                                    <input type="range" id="input-bonus-pool" min="0" max="100000" step="5000" value="15000">
+                                    <p class="slider-hint">Cette somme est répartie selon le classement : 1er (50%), 2ème (30%), 3ème (20%).</p>
+                                </div>
+                                <div class="calc-control-group">
+                                    <div class="slider-label">
+                                        <span>Taux de Commission Directe</span>
+                                        <strong id="val-commission-rate">3 %</strong>
+                                    </div>
+                                    <input type="range" id="input-commission-rate" min="0" max="10" step="0.5" value="3">
+                                    <p class="slider-hint">Pourcentage additionnel reversé sur chaque vente attribuée au collaborateur.</p>
+                                </div>
+
+                                <div class="commission-results-table">
+                                    <h3>Estimation des Primes Finales</h3>
+                                    <table class="table-premium">
+                                        <thead>
+                                            <tr>
+                                                <th>Collaborateur</th>
+                                                <th>Ventes Attribuées</th>
+                                                <th>Prime Fixe (Rang)</th>
+                                                <th>Comm. Directe</th>
+                                                <th>Bonus Global</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="bonus-calculations-tbody">
+                                            <!-- Dynamically populated -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Dynamic Charts (Pure custom SVG charts) -->
+                    <div class="dashboard-row">
+                        <!-- Sales Trend Line Chart -->
+                        <div class="panel-card chart-card">
+                            <div class="panel-card-header">
+                                <h2>Évolution des Ventes (30 Derniers Jours)</h2>
+                                <span class="chart-legend"><span class="legend-line"></span> Chiffre d'Affaires (DH)</span>
+                            </div>
+                            <div class="chart-canvas-container" id="revenue-trend-chart-container">
+                                <!-- Dynamically generated high-end SVG chart -->
+                            </div>
+                        </div>
+
+                        <!-- Product Categories Break down -->
+                        <div class="panel-card chart-card-small">
+                            <div class="panel-card-header">
+                                <h2>Répartition par Catégorie</h2>
+                            </div>
+                            <div class="chart-canvas-container" id="category-distribution-chart-container">
+                                <!-- Dynamic donut or pie SVG -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SECTION 3: INVENTAIRE (INVENTORY) -->
+            <div id="tab-inventory" class="tab-pane">
+                <div class="inventory-container">
+                    
+                    <!-- Top Section: Filters and Actions -->
+                    <div class="inventory-header-actions">
+                        <div class="search-and-filter">
+                            <div class="search-bar-container">
+                                <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                </svg>
+                                <input type="text" id="inventory-search" placeholder="Rechercher un article...">
+                            </div>
+                            <select id="inventory-filter-category" class="select-premium compact">
+                                <option value="all">Toutes les Catégories</option>
+                                <option value="bakery">Boulangerie</option>
+                                <option value="ingredients">Ingrédients</option>
+                                <option value="utensils">Ustensiles</option>
+                                <option value="packaging">Emballage</option>
+                                <option value="decoration">Décoration</option>
+                            </select>
+                            <select id="inventory-filter-stock" class="select-premium compact">
+                                <option value="all">Tous les Niveaux de Stock</option>
+                                <option value="low">Stock Critique (&lt; 5)</option>
+                                <option value="out">Rupture de Stock (0)</option>
+                                <option value="good">Normal (&ge; 5)</option>
+                            </select>
+                        </div>
+                        <button id="add-product-btn" class="btn-primary">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            <span>Ajouter un Produit</span>
+                        </button>
+                    </div>
+
+                    <!-- Products Table -->
+                    <div class="panel-card table-card">
+                        <div class="table-scroll-container">
+                            <table class="table-premium" id="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>Code-Barres</th>
+                                        <th>Nom du Produit</th>
+                                        <th>Catégorie</th>
+                                        <th>Prix de Vente</th>
+                                        <th>Coût d'Achat</th>
+                                        <th>Stock Actuel</th>
+                                        <th>Statut</th>
+                                        <th>Actions Rapides</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-table-body">
+                                    <!-- Injected dynamically in app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SECTION 4: RAPPORT DE VENTES (REPORTS) -->
+            <div id="tab-reports" class="tab-pane">
+                <div class="reports-container">
+                    
+                    <div class="reports-header-actions">
+                        <div class="reports-filter-bar">
+                            <div class="input-date-wrap">
+                                <label>Du</label>
+                                <input type="date" id="report-date-start" class="date-input-premium">
+                            </div>
+                            <div class="input-date-wrap">
+                                <label>Au</label>
+                                <input type="date" id="report-date-end" class="date-input-premium">
+                            </div>
+                            <div class="input-select-wrap">
+                                <label>Collaborateur</label>
+                                <select id="report-filter-employee" class="select-premium compact">
+                                    <option value="all">Tous</option>
+                                    <option value="none">Vente Directe (Aucun)</option>
+                                    <option value="Ahmed">Ahmed</option>
+                                    <option value="Walid">Walid</option>
+                                    <option value="Hassan">Hassan</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="export-actions">
+                            <button id="export-csv-btn" class="btn-outline">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                <span>Exporter CSV (Excel)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Transaction Audit Logs -->
+                    <div class="panel-card table-card">
+                        <div class="panel-card-header">
+                            <h2>Journal des Transactions</h2>
+                            <p class="card-subtitle">Historique exhaustif de tous les encaissements</p>
+                        </div>
+                        <div class="table-scroll-container">
+                            <table class="table-premium">
+                                <thead>
+                                    <tr>
+                                        <th>Date & Heure</th>
+                                        <th>ID Vente</th>
+                                        <th>Caissier</th>
+                                        <th>Collaborateur</th>
+                                        <th>Mode Paiement</th>
+                                        <th>Total Vente</th>
+                                        <th>Remise</th>
+                                        <th>Net Payé</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reports-table-body">
+                                    <!-- Populated Dynamically in app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL: ADD/EDIT PRODUCT -->
+    <div class="modal-backdrop" id="product-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-product-title">Nouveau Produit</h2>
+                <button class="btn-close-modal" onclick="closeProductModal()">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="product-form" class="modal-form">
+                <input type="hidden" id="modal-product-id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="p-barcode">Code-Barres <span class="required">*</span></label>
+                        <div class="input-button-group">
+                            <input type="text" id="p-barcode" required placeholder="Ex: 500018972">
+                            <button type="button" id="generate-barcode-btn" class="btn-outline compact-btn">Générer</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="p-category">Catégorie</label>
+                        <select id="p-category" class="select-premium" required>
+                            <option value="bakery">Boulangerie (Produit Fini)</option>
+                            <option value="ingredients">Ingrédients</option>
+                            <option value="utensils">Ustensiles (Moules, Outils)</option>
+                            <option value="packaging">Emballage (Boîtes, Supports)</option>
+                            <option value="decoration">Décoration (Gel colorant, Décors)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="p-name">Nom de l'Article <span class="required">*</span></label>
+                    <input type="text" id="p-name" required placeholder="Ex: Croissant aux Amandes">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="p-price">Prix de Vente (DH) <span class="required">*</span></label>
+                        <input type="number" id="p-price" min="0" required placeholder="0.00" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="p-cost">Coût d'Achat/Fab (DH)</label>
+                        <input type="number" id="p-cost" min="0" placeholder="0.00" step="1">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="p-stock">Stock Initial <span class="required">*</span></label>
+                        <input type="number" id="p-stock" min="0" required placeholder="50" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="p-low-threshold">Seuil Critique (Alerte Stock)</label>
+                        <input type="number" id="p-low-threshold" min="0" value="5">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-outline" onclick="closeProductModal()">Annuler</button>
+                    <button type="submit" class="btn-primary" id="btn-save-product">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: RECEIPT MODAL (THERMAL VIEW) -->
+    <div class="modal-backdrop receipt-modal-backdrop" id="receipt-modal">
+        <div class="receipt-outer-card">
+            
+            <!-- Real thermal receipt simulation paper -->
+            <div class="receipt-paper" id="receipt-print-area">
+                <div class="receipt-store-header">
+                    <h2>DÉLICE REDA</h2>
+                    <p class="store-sub">Fournitures Pâtisserie & Confiserie</p>
+                    <p class="store-address">Av. Eddakhla, Marrakech 40160</p>
+                    <p class="store-tel">Tél: +212 6 48 81 47 58</p>
+                    <p class="store-hours" style="font-size:0.58rem; color:#64748B; margin-top:2px; font-weight:600;">Ouvert 7j/7 de 09:00 à 23:00</p>
+                </div>
+
+                <div class="receipt-dotted-divider"></div>
+
+                <div class="receipt-info-block">
+                    <p><strong>N° Ticket:</strong> <span id="r-ticket-id">RD-20260520-001</span></p>
+                    <p><strong>Date:</strong> <span id="r-date">20/05/2026 13:10</span></p>
+                    <p><strong>Caissier:</strong> <span id="r-cashier">Gérant</span></p>
+                    <p><strong>Collaborateur:</strong> <span id="r-employee">Ahmed</span></p>
+                    <p><strong>Paiement:</strong> <span id="r-method">Espèces</span></p>
+                </div>
+
+                <div class="receipt-dotted-divider"></div>
+
+                <table class="receipt-items-table">
+                    <thead>
+                        <tr>
+                            <th class="align-left">Article</th>
+                            <th class="align-center">Qté</th>
+                            <th class="align-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="r-items-tbody">
+                        <!-- Populated dynamic list -->
+                    </tbody>
+                </table>
+
+                <div class="receipt-dotted-divider"></div>
+
+                <div class="receipt-pricing">
+                    <div class="r-price-row">
+                        <span>Sous-total:</span>
+                        <span id="r-subtotal">0,00 DH</span>
+                    </div>
+                    <div class="r-price-row">
+                        <span>Remise:</span>
+                        <span id="r-discount">0%</span>
+                    </div>
+                    <div class="r-price-row">
+                        <span>TVA (20%):</span>
+                        <span id="r-tax">0,00 DH</span>
+                    </div>
+                    <div class="r-price-row bold-row">
+                        <span>Total Net:</span>
+                        <span id="r-total">0,00 DH</span>
+                    </div>
+                    <div class="receipt-dotted-divider"></div>
+                    <div class="r-price-row">
+                        <span>Reçu:</span>
+                        <span id="r-received">0,00 DH</span>
+                    </div>
+                    <div class="r-price-row">
+                        <span>Rendu:</span>
+                        <span id="r-change">0,00 DH</span>
+                    </div>
+                </div>
+
+                <div class="receipt-dotted-divider"></div>
+
+                <div class="receipt-footer">
+                    <p class="receipt-greeting">Merci pour votre visite !</p>
+                    <p class="receipt-timestamp">Antigravity Smart POS System</p>
+                    <div class="receipt-barcode-drawing">
+                        <!-- Simulated barcode using small div bars -->
+                        <div class="barcode-bar-group">
+                            <span class="b-bar width-1"></span>
+                            <span class="b-bar width-2"></span>
+                            <span class="b-bar width-1"></span>
+                            <span class="b-bar width-3"></span>
+                            <span class="b-bar width-1"></span>
+                            <span class="b-bar width-2"></span>
+                            <span class="b-bar width-1"></span>
+                            <span class="b-bar width-1"></span>
+                            <span class="b-bar width-3"></span>
+                            <span class="b-bar width-2"></span>
+                            <span class="b-bar width-1"></span>
+                            <span class="b-bar width-1"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="receipt-modal-actions">
+                <button class="btn-outline" onclick="closeReceiptModal()">Fermer</button>
+                <button class="btn-primary print-action-btn" onclick="triggerReceiptPrint()">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="6 9 6 2 18 2 18 9"/>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                        <rect x="6" y="14" width="12" height="8"/>
+                    </svg>
+                    <span>Imprimer (Impression Directe)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Notification Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
